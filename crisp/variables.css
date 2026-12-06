@@ -67,9 +67,11 @@
 	   centered, so (outer height - chip height) / 2 = gap. */
 	--urlbar-control-height: calc(var(--urlbar-height) - 2 * var(--urlbar-inner-margin));
 	/* Distance from the field's outer edge to where the container's content starts
-	   (its 1px border + 1px padding in the proton design). Chips take this off
-	   their own start margin so the gap is the same as above and below. */
-	--urlbar-container-border: 1px;
+	   (border + padding). Chips take this off their own start margin so the gap is
+	   the same as above and below. The Nova design (Firefox's default since 157,
+	   the only design since December 2026) has no container border; the old
+	   Proton design had 1px, but it can no longer be switched on. */
+	--urlbar-container-border: 0px;
 	--urlbar-chip-start-offset: calc(var(--urlbar-container-border) + var(--urlbar-input-container-padding, 1px));
 	--urlbar-chip-margin-start: max(0px, calc(var(--urlbar-inner-margin) - var(--urlbar-chip-start-offset)));
 	/* Concentric radius: field radius (capped at a pill) minus the gap */
@@ -119,9 +121,18 @@
 	--urlbar-shield-width: calc(2 * (var(--tab-side-padding) + 8px - var(--urlbar-chip-start-offset) - var(--urlbar-chip-margin-start)));
 	--urlbar-shield-padding: calc((var(--urlbar-shield-width) - var(--urlbar-shield-size)) / 2);
 	--urlbar-text-gap: calc(var(--tab-side-padding) + 16px + var(--tab-icon-end-margin, 5.5px) + var(--urlbar-text-optical) - var(--urlbar-chip-start-offset) - var(--urlbar-chip-margin-start) - var(--urlbar-shield-width));
-	/* Corner radius of the macOS window (10px before Tahoe, ~20px with it). The
-	   last tab keeps at least the clearance a rectangle needs inside that arc. */
+	/* Corner radius of the macOS window: 10px before Tahoe, larger since (see the
+	   Tahoe block below). A radius set with
+	     defaults write -g NSConvolutionOverride1 -float <radius>
+	   is read by install.sh and written to crisp/system.css, which wins. */
 	--window-corner-radius: 10px;
+	/* How far the last thing in the tab strip (a tab, or the "+" button) ends from
+	   the window's right edge. It sits --header-gap below the window's top edge;
+	   inset by (window radius - its own corner radius) its corner arc is
+	   concentric with the window's, so the gap around the corner is --header-gap,
+	   too. Never less than --header-gap: up to a 12px window radius (5 + 7) this
+	   is just the gap. The tab's radius is capped at a pill (Tahoe UI). */
+	--header-end-inset: max(var(--header-gap), calc(var(--window-corner-radius) - min(var(--urlbar-radius), var(--tab-min-height) / 2)));
 
 	/* ----------------------------------------------------------------------
 	   Colors
@@ -152,15 +163,10 @@
 	}
 }
 
-/* Nova design (browser.nova.enabled): the field has no extra container border */
-@media -moz-pref("browser.nova.enabled") {
-	:root {
-		--urlbar-container-border: 0px;
-	}
-}
-
-/* macOS Tahoe windows have much larger corners than earlier macOS versions.
-   Firefox exposes this as a media feature, so the header adapts by itself. */
+/* macOS Tahoe and later have much larger window corners (Tahoe: 16pt plain,
+   26pt with a toolbar; macOS 27: 20pt). Firefox only tells us THAT the new
+   design is on, not the radius, so this is a default; a radius set by the user
+   comes from crisp/system.css (see --window-corner-radius). */
 @media (-moz-mac-tahoe-theme) {
 	:root {
 		--window-corner-radius: 20px;

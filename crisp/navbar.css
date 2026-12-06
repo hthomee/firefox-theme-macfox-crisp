@@ -5,10 +5,10 @@
 	   upstream pins 44px plus extra padding. */
 	height: auto !important;
 	/* Right end: the last toolbar button ("..." menu) is centered under the tab
-	   strip's "+" button. Both hover shapes are 28px wide and end --header-gap
-	   (never closer to the window corner than its radius needs) from the edge.
+	   strip's "+" button. Both hover shapes are 28px wide and end
+	   --header-end-inset from the edge (variables.css).
 	   The toolbar button has 5px side padding of its own, hence -5px. */
-	padding-right: max(0px, calc(max(var(--header-gap), var(--window-corner-radius) * 0.3) - 5px)) !important;
+	padding-right: max(0px, calc(var(--header-end-inset) - 5px)) !important;
 	padding-top: var(--header-gap) !important;
 	padding-bottom: var(--header-gap) !important;
 }

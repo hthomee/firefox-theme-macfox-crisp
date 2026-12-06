@@ -55,17 +55,17 @@
     padding-bottom: 0 !important;
     padding-left: 5px;
     /* Right end: the last thing in the strip (a tab, or Firefox's "+" button when
-       the strip overflows) is the same gap from the edge as the tabs are from the
-       top, but never closer to the corner than the window's own corner radius
-       needs (a rectangle fits an arc of radius R once inset by about 0.29 * R).
+       the strip overflows) ends --header-end-inset from the edge: the same gap as
+       the tabs have to the top, or more with a large window corner, so that its
+       corner stays concentric with the window's (variables.css).
        Minus --tab-side-margin: the pill sits that far inside its tab. With the
-       "+" button present the same gap comes out via its margin below. */
-    padding-right: max(0px, calc(max(var(--header-gap), var(--window-corner-radius) * 0.3) - var(--tab-side-margin))) !important;
+       "+" button present the same inset comes out via its margin below. */
+    padding-right: max(0px, calc(var(--header-end-inset) - var(--tab-side-margin))) !important;
 }
 
 /* "+" button: its hover shape is 28px inside a 32px box (2px margin each side).
-   Its shape must end --header-gap from the edge, like a tab's pill does:
-     padding-right + this margin + 2px = gap, padding-right = gap - tab-side-margin
+   Its shape must end --header-end-inset from the edge, like a tab's pill does:
+     padding-right + this margin + 2px = inset, padding-right = inset - tab-side-margin
      => this margin = tab-side-margin - 2px (negative with a small tab margin) */
 #tabbrowser-arrowscrollbox-periphery {
     margin-inline-end: calc(var(--tab-side-margin) - 2px);

@@ -6,3 +6,6 @@
 @import "urlbar.css";
 @import "tabbar.css";
 @import "chrome.css";
+/* Values read from this Mac by install.sh (the window corner radius). Not part
+   of the repository; if it does not exist, the defaults above apply. */
+@import "system.css";
