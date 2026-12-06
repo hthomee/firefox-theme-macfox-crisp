@@ -91,6 +91,24 @@ git pull && ./install.sh
 
 6. Fully restart Firefox (`Cmd+Q`, then reopen) to apply changes.
 
+### Custom window corner radius
+
+The tab strip keeps its last tab and the "+" button concentric with the
+window's top-right corner. Firefox cannot tell the theme the corner radius, so
+the theme assumes macOS's default (10px before Tahoe, 20px from Tahoe on). If
+you changed it, for example with
+
+```bash
+defaults write -g NSConvolutionOverride1 -float 10
+```
+
+run `./install.sh` again: it reads the value and writes it to
+`crisp/system.css`. With a manual install, create that file yourself:
+
+```css
+:root { --window-corner-radius: 10px; }
+```
+
 ### Uninstall
 
 Remove the `chrome` folder (or put your `chrome.backup` back) and restart.

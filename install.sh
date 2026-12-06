@@ -140,6 +140,25 @@ for f in "${ICON_FILES[@]}"; do
 	printf '  crisp/icons/%s\n' "$f"
 done
 
+# This Mac's window corner radius, if the user set one with
+#   defaults write -g NSConvolutionOverride1 -float <radius>
+# Firefox cannot tell the theme this value, so it goes into crisp/system.css
+# (loaded last). Without an override the file is removed and the theme's
+# defaults apply (10px before Tahoe, 20px from Tahoe on).
+radius="$(defaults read -g NSConvolutionOverride1 2>/dev/null || true)"
+if [[ "$radius" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+	cat > "$chrome_dir/crisp/system.css" <<CSS
+/* Written by install.sh from this Mac's settings. Run install.sh again after
+   changing the window corner radius (NSConvolutionOverride1). */
+:root {
+	--window-corner-radius: ${radius}px;
+}
+CSS
+	printf '  crisp/system.css (window corner radius: %spx)\n' "$radius"
+else
+	rm -f "$chrome_dir/crisp/system.css"
+fi
+
 # The files Firefox itself loads: they pull in macfox/ first, then crisp/.
 cp "${SCRIPT_DIR}/userChrome.css" "$chrome_dir/userChrome.css"
 cp "${SCRIPT_DIR}/userContent.css" "$chrome_dir/userContent.css"
@@ -156,4 +175,5 @@ Done. Next steps:
      Optional, pill-shaped Tahoe look:
        userChrome.tahoeUI.enabled
   2. Fully restart Firefox (Cmd+Q, then reopen) to apply the theme.
+  3. Changed the window corner radius in macOS later? Run install.sh again.
 MSG
